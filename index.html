@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<title>Xadrez Master — Aprenda, pratique e domine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--line:#293a50;--gold:#e9b96e;--gold2:#f6d79e;--text:#f4f1e9;--muted:#9eacbd;--green:#6bd49a;--red:#ff7777;--light:#f0dfc4;--dark:#9b7454;--shadow:0 18px 50px #02071166}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#1c3045 0,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#0b1220d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,var(--gold2),#b77b36);display:grid;place-items:center;color:#1b1b1b;font-size:24px;box-shadow:0 7px 22px #e9b96e35}.brand span:last-child{color:var(--gold2)}nav{display:flex;gap:27px;color:var(--muted);font-size:13px;font-weight:700}nav a:hover{color:var(--gold2)}.top-cta,.btn-primary{border:0;background:linear-gradient(135deg,var(--gold2),#d69a4e);color:#20180e;padding:12px 18px;border-radius:12px;font-weight:800;box-shadow:0 8px 25px #d69a4e25;transition:.2s}.top-cta:hover,.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.07)}.hero{padding:76px clamp(20px,7vw,110px) 66px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;max-width:1440px;margin:auto}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,6vw,76px);line-height:1.04;letter-spacing:-.04em;margin:17px 0 20px}.hero h1 em{font-style:normal;color:var(--gold2)}.hero p{max-width:590px;color:var(--muted);font-size:16px;line-height:1.8}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn-secondary{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:12px 18px;border-radius:12px;font-weight:700}.hero-art{min-height:310px;display:grid;place-items:center;position:relative}.hero-art:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:#dba95d18;filter:blur(45px)}.hero-king{font-size:clamp(190px,25vw,300px);line-height:1;color:var(--gold2);text-shadow:0 22px 45px #0009,0 0 60px #dba95d35;transform:rotate(-7deg);position:relative}.hero-chip{position:absolute;background:#18263a;border:1px solid var(--line);padding:11px 15px;border-radius:13px;box-shadow:var(--shadow);font-size:12px;color:var(--muted)}.hero-chip strong{display:block;color:var(--text);font-size:15px}.chip-one{top:35px;right:5%}.chip-two{bottom:34px;left:0}.stats{max-width:1200px;margin:0 auto 48px;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:19px 22px;border:1px solid var(--line);background:#ffffff06;border-radius:16px}.stat strong{font-size:24px;color:var(--gold2);display:block}.stat span{font-size:12px;color:var(--muted)}.section{max-width:1320px;margin:auto;padding:70px 24px}.section-head{text-align:center;margin-bottom:34px}.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,43px);margin:10px 0}.section-head p{color:var(--muted);line-height:1.7;max-width:650px;margin:auto}.learn-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:stretch}.piece-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.piece-card{border:1px solid var(--line);background:linear-gradient(145deg,#18263a,#111b2b);border-radius:17px;padding:18px 12px;text-align:center;color:var(--text);transition:.22s;min-height:150px}.piece-card:hover,.piece-card.active{border-color:var(--gold);transform:translateY(-3px);background:#25364a}.piece-glyph{font-size:42px;display:block;margin-bottom:8px;text-shadow:0 4px 8px #0007}.piece-card strong{display:block;font-size:14px}.piece-card small{color:var(--muted);font-size:11px}.piece-detail{background:linear-gradient(145deg,#1a2a40,#111b2a);border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden;min-height:310px}.piece-detail:after{content:"♟";position:absolute;font-size:230px;right:-20px;bottom:-80px;color:#ffffff08;pointer-events:none}.detail-top{display:flex;align-items:center;gap:20px}.detail-glyph{font-size:76px;color:var(--gold2);line-height:1}.detail-top h3{font-family:'Playfair Display',serif;font-size:30px;margin:0 0 5px}.detail-top p{color:var(--gold);font-size:12px;margin:0}.piece-detail>p{color:var(--muted);line-height:1.8;max-width:500px;margin:22px 0}.detail-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1}.fact{background:#ffffff08;padding:12px;border-radius:12px}.fact strong{display:block;font-size:11px;color:var(--gold2);margin-bottom:5px}.fact span{font-size:12px;color:var(--muted)}.practice-wrap{background:linear-gradient(180deg,#101a2a,#0d1625);border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a}.practice-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(280px,.75fr);gap:24px;align-items:start}.game-panel,.side-panel{background:linear-gradient(145deg,#17263a,#111b2b);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.player-tag{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px}.avatar{width:34px;height:34px;border-radius:11px;background:#ffffff12;display:grid;place-items:center;font-size:19px}.turn-pill{font-size:11px;padding:7px 10px;border-radius:20px;background:#e9b96e20;color:var(--gold2);font-weight:800}.board-frame{max-width:590px;margin:auto;background:#0b1220;padding:9px;border:1px solid #ffffff1c;border-radius:13px;box-shadow:0 15px 35px #0005}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;width:100%;overflow:hidden;border-radius:5px}.square{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;border:0;padding:0;color:#171717;font-family:serif;font-size:clamp(24px,4.1vw,49px);line-height:1;user-select:none}.square.light{background:var(--light)}.square.dark{background:var(--dark)}.square:focus-visible{outline:3px solid #fff;outline-offset:-4px;z-index:2}.square .coord{position:absolute;left:4px;top:3px;font:700 9px 'DM Sans';opacity:.55}.square.light .coord{color:#805b3e}.square.dark .coord{color:#f4dfc5}.piece-white{color:#fff;text-shadow:0 2px 2px #4d4036,1px 0 #4d4036,-1px 0 #4d4036,0 -1px #4d4036}.piece-black{color:#24252a;text-shadow:0 1px 1px #fff5}.square.selected{background:#e9c84a!important}.square.last-move{background:#c5c95c!important}.square.legal:after{content:"";position:absolute;width:25%;height:25%;border-radius:50%;background:#1c9b62a8}.square.capture:after{content:"";position:absolute;inset:4px;border:4px solid #d54c45aa;border-radius:50%}.square.in-check{background:#e76d63!important}.board-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin:10px 2px 0}.game-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.control-btn{border:1px solid var(--line);background:#ffffff08;color:var(--text);padding:10px 13px;border-radius:10px;font-size:12px;font-weight:700}.control-btn:hover{border-color:var(--gold);color:var(--gold2)}.control-btn.gold{background:var(--gold);color:#20180e;border-color:var(--gold)}.status{padding:14px 15px;border-radius:13px;background:#ffffff08;border:1px solid #ffffff0c;margin-bottom:15px}.status strong{display:block;color:var(--gold2);font-size:13px;margin-bottom:4px}.status span{color:var(--muted);font-size:12px;line-height:1.5}.side-panel h3{font-size:15px;margin:0 0 14px}.moves{height:190px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#0b1422;padding:9px}.move-row{display:grid;grid-template-columns:30px 1fr 1fr;gap:8px;padding:7px 8px;border-bottom:1px solid #ffffff0a;font-size:12px}.move-row:last-child{border:0}.move-no{color:#708198}.move-cell{font-weight:700}.move-cell.latest{color:var(--gold2)}.side-section{margin-top:22px}.side-section p{font-size:12px;color:var(--muted);line-height:1.7}.mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini-actions button{font-size:11px}.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rule-card{border:1px solid var(--line);background:#ffffff06;padding:21px;border-radius:16px}.rule-card b{display:block;color:var(--gold2);margin-bottom:9px}.rule-card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}.tip-banner{margin-top:22px;padding:22px;border-radius:16px;background:linear-gradient(110deg,#604a2d55,#ffffff05);border:1px solid #e9b96e40;display:flex;gap:15px;align-items:center}.tip-banner span{font-size:28px}.tip-banner p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.tip-banner strong{color:var(--gold2)}footer{padding:35px 22px;text-align:center;border-top:1px solid #ffffff12;color:var(--muted);font-size:12px}footer strong{color:var(--gold2)}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#20334a;border:1px solid var(--line);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-backdrop{position:fixed;inset:0;background:#030812c9;display:none;place-items:center;padding:20px;z-index:60}.modal-backdrop.open{display:grid}.modal{max-width:420px;width:100%;background:#17263a;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px;font-family:'Playfair Display',serif;font-size:25px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.promotion-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}.promotion-options button{font-size:35px;background:#ffffff0b;border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--text)}.promotion-options button:hover{border-color:var(--gold)}.modal-close{width:100%;padding:11px;border:0;border-radius:10px;background:var(--gold);font-weight:800}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;padding-top:55px}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:230px}.hero-king{font-size:220px}.learn-layout,.practice-grid{grid-template-columns:1fr}.piece-detail{min-height:270px}.rules-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.topbar{height:auto;min-height:68px;padding:13px 17px;flex-wrap:wrap}.brand{font-size:13px}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:11px}.top-cta{padding:9px 11px;font-size:11px}.hero{padding:48px 20px 35px}.hero h1{font-size:47px}.hero-art{min-height:190px}.hero-king{font-size:180px}.stats{gap:8px}.stat{padding:13px 10px}.stat strong{font-size:19px}.stat span{font-size:10px}.section{padding:52px 16px}.piece-grid{gap:8px}.piece-card{padding:13px 5px;min-height:126px}.piece-glyph{font-size:35px}.game-panel,.side-panel{padding:13px}.square{font-size:clamp(22px,8vw,40px)}.square .coord{font-size:7px;left:2px;top:2px}.rules-grid{grid-template-columns:1fr}.game-top{align-items:flex-start}.tip-banner{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#inicio"><span class="brand-mark">♞</span><span>XADREZ <span>MASTER</span></span></a>
+  <nav><a href="#inicio">INÍCIO</a><a href="#pecas">PEÇAS</a><a href="#regras">REGRAS</a><a href="#praticar">PRATICAR</a></nav>
+  <a class="top-cta" href="#praticar">JOGAR AGORA ↗</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div>
+    <div class="eyebrow">ESTRATÉGIA • LÓGICA • EVOLUÇÃO</div>
+    <h1>Seu próximo<br>movimento é <em>brilhante.</em></h1>
+    <p>Entre no universo do xadrez. Descubra como cada peça se movimenta, aprenda os fundamentos e pratique em um tabuleiro interativo com regras reais.</p>
+    <div class="hero-actions"><a class="btn-primary" href="#praticar">COMEÇAR A JOGAR <span>→</span></a><a class="btn-secondary" href="#pecas">Conhecer as peças</a></div>
+  </div>
+  <div class="hero-art"><div class="hero-chip chip-one"><strong>♟ 6 peças</strong>Uma equipe, infinitas possibilidades</div><div class="hero-king">♚</div><div class="hero-chip chip-two"><strong>Jogue no seu ritmo</strong>Aprenda fazendo cada lance</div></div>
+</section>
+
+<div class="stats">
+  <div class="stat"><strong>16 + 16</strong><span>Peças no início da partida</span></div>
+  <div class="stat"><strong>8 × 8</strong><span>Casas no tabuleiro</span></div>
+  <div class="stat"><strong>1 objetivo</strong><span>Proteger seu rei e dar xeque-mate</span></div>
+</div>
+
+<section class="section" id="pecas">
+  <div class="section-head"><div class="eyebrow">CONHEÇA SEU EXÉRCITO</div><h2>Cada peça tem seu poder</h2><p>Clique em uma peça para descobrir seus movimentos, seu valor estratégico e uma dica para usar melhor seu potencial.</p></div>
+  <div class="learn-layout">
+    <div class="piece-grid" id="pieceGrid">
+      <button class="piece-card active" data-piece="king"><span class="piece-glyph">♔</span><strong>Rei</strong><small>O mais importante</small></button>
+      <button class="piece-card" data-piece="queen"><span class="piece-glyph">♕</span><strong>Dama</strong><small>A mais poderosa</small></button>
+      <button class="piece-card" data-piece="rook"><span class="piece-glyph">♖</span><strong>Torre</strong><small>Linhas retas</small></button>
+      <button class="piece-card" data-piece="bishop"><span class="piece-glyph">♗</span><strong>Bispo</strong><small>Diagonais</small></button>
+      <button class="piece-card" data-piece="knight"><span class="piece-glyph">♘</span><strong>Cavalo</strong><small>Movimento em L</small></button>
+      <button class="piece-card" data-piece="pawn"><span class="piece-glyph">♙</span><strong>Peão</strong><small>Pequeno, mas valente</small></button>
+    </div>
+    <article class="piece-detail" id="pieceDetail" aria-live="polite">
+      <div class="detail-top"><div class="detail-glyph" id="detailGlyph">♔</div><div><h3 id="detailName">Rei</h3><p id="detailSubtitle">A peça que você precisa proteger</p></div></div>
+      <p id="detailDescription">O rei anda uma casa por vez em qualquer direção. Ele não pode se mover para uma casa que esteja sob ataque de uma peça adversária.</p>
+      <div class="detail-facts"><div class="fact"><strong>MOVIMENTO</strong><span id="detailMove">Uma casa em qualquer direção</span></div><div class="fact"><strong>VALOR ESTRATÉGICO</strong><span id="detailValue">Inestimável: perder o rei significa perder a partida</span></div><div class="fact"><strong>OBJETIVO</strong><span id="detailGoal">Evite o xeque-mate</span></div><div class="fact"><strong>DICA</strong><span id="detailTip">Mantenha o rei protegido, especialmente no meio-jogo.</span></div></div>
+    </article>
+  </div>
+</section>
+
+<div class="practice-wrap" id="praticar">
+<section class="section">
+  <div class="section-head"><div class="eyebrow">SUA VEZ DE JOGAR</div><h2>Tabuleiro de treinamento</h2><p>Selecione uma peça e depois uma casa destacada para fazer seu movimento. O tabuleiro verifica movimentos legais, capturas, xeque e xeque-mate.</p></div>
+  <div class="practice-grid">
+    <div class="game-panel">
+      <div class="game-top"><div class="player-tag"><span class="avatar">♙</span><span>Brancas · Jogador 1</span></div><span class="turn-pill" id="turnPill">VEZ DAS BRANCAS</span></div>
+      <div class="board-frame"><div class="board" id="board" role="grid" aria-label="Tabuleiro de xadrez"></div><div class="board-caption"><span>← Colunas a–h</span><span>Linhas 1–8</span></div></div>
+      <div class="game-controls"><button class="control-btn gold" id="newGame">↻ Nova partida</button><button class="control-btn" id="undoMove">↶ Desfazer</button><button class="control-btn" id="flipBoard">⇅ Virar tabuleiro</button><button class="control-btn" id="hintBtn">✦ Dica</button></div>
+    </div>
+    <aside class="side-panel">
+      <div class="status"><strong id="statusTitle">Partida pronta</strong><span id="statusText">As brancas começam. Escolha uma peça para ver os movimentos possíveis.</span></div>
+      <h3>Histórico de movimentos</h3><div class="moves" id="moveList"><div style="padding:12px;color:#8494a8;font-size:12px">Os movimentos aparecerão aqui.</div></div>
+      <div class="side-section"><h3>Como jogar</h3><p>1. Clique em uma peça da sua cor.<br>2. As casas permitidas ficarão marcadas.<br>3. Clique em uma casa marcada para mover.<br>4. Capture peças adversárias e proteja seu rei!</p></div>
+      <div class="side-section"><h3>Atalhos</h3><div class="mini-actions"><button class="control-btn" id="clearPick">Limpar seleção</button><button class="control-btn" id="copyFen">Copiar posição (FEN)</button></div></div>
+    </aside>
+  </div>
+  <div class="tip-banner"><span>💡</span><p><strong>Dica de mestre:</strong> antes de cada lance, pergunte a si mesmo: “O que meu adversário está ameaçando?” Essa simples pergunta ajuda a evitar muitos erros.</p></div>
+</section>
+</div>
+
+<section class="section" id="regras">
+  <div class="section-head"><div class="eyebrow">O BÁSICO PARA COMEÇAR</div><h2>Regras que fazem a diferença</h2><p>Entenda os conceitos essenciais e avance um movimento de cada vez.</p></div>
+  <div class="rules-grid">
+    <article class="rule-card"><b>01 · Objetivo</b><p>O objetivo é dar xeque-mate ao rei adversário: deixá-lo ameaçado sem nenhuma defesa legal.</p></article>
+    <article class="rule-card"><b>02 · Primeiro lance</b><p>As peças brancas sempre fazem o primeiro movimento. Depois, os jogadores alternam os turnos.</p></article>
+    <article class="rule-card"><b>03 · Xeque</b><p>O rei está em xeque quando uma peça adversária ameaça capturá-lo. A ameaça precisa ser resolvida.</p></article>
+    <article class="rule-card"><b>04 · Roque</b><p>Movimento especial entre rei e torre. Só é permitido se nenhum dos dois se moveu e as casas necessárias estiverem livres e seguras.</p></article>
+    <article class="rule-card"><b>05 · Promoção</b><p>Ao chegar à última fileira, o peão é promovido a dama, torre, bispo ou cavalo. Escolha a peça que melhor ajuda sua posição.</p></article>
+    <article class="rule-card"><b>06 · Empate</b><p>Uma partida pode terminar empatada por afogamento, repetição, falta de material, regra dos 50 lances ou acordo.</p></article>
+  </div>
+</section>
+</main>
+<footer><strong>♞ XADREZ MASTER</strong><br><br>Aprenda, pratique e evolua. O próximo grande lance começa aqui.</footer>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="promotionModal"><div class="modal"><h3>Promoção do peão</h3><p>Seu peão chegou ao outro lado! Escolha em qual peça ele será transformado.</p><div class="promotion-options"><button data-promote="q">♕</button><button data-promote="r">♖</button><button data-promote="b">♗</button><button data-promote="n">♘</button></div><button class="modal-close" id="cancelPromotion">Cancelar</button></div></div>
+
+<script>
+const pieceInfo={
+ king:{glyph:'♔',name:'Rei',subtitle:'A peça que você precisa proteger',description:'O rei anda uma casa por vez em qualquer direção. Ele não pode se mover para uma casa que esteja sob ataque de uma peça adversária.',move:'Uma casa em qualquer direção',value:'Inestimável: perder o rei significa perder a partida',goal:'Evite o xeque-mate',tip:'Mantenha o rei protegido, especialmente no meio-jogo.'},
+ queen:{glyph:'♕',name:'Dama',subtitle:'A peça mais versátil do tabuleiro',description:'A dama combina os movimentos da torre e do bispo. Ela pode percorrer quantas casas quiser em linhas retas ou diagonais, desde que o caminho esteja livre.',move:'Quantas casas quiser: retas e diagonais',value:'Aproximadamente 9 pontos',goal:'Criar ameaças e dominar linhas',tip:'Não coloque sua dama em perigo por capturas pequenas.'},
+ rook:{glyph:'♖',name:'Torre',subtitle:'Domina fileiras e colunas',description:'A torre se movimenta em linhas retas, na horizontal ou na vertical. É especialmente forte em colunas abertas e na última fileira do adversário.',move:'Quantas casas quiser na horizontal ou vertical',value:'Aproximadamente 5 pontos',goal:'Controlar colunas e fileiras',tip:'Tente conectar suas torres e ocupar colunas abertas.'},
+ bishop:{glyph:'♗',name:'Bispo',subtitle:'Um especialista em diagonais',description:'O bispo percorre diagonais livres e permanece sempre nas casas da mesma cor em que começou. Cada jogador inicia com dois bispos.',move:'Quantas casas quiser na diagonal',value:'Aproximadamente 3 pontos',goal:'Atacar à distância pelas diagonais',tip:'Abra o centro para liberar o alcance dos seus bispos.'},
+ knight:{glyph:'♘',name:'Cavalo',subtitle:'Surpreende com seu salto em L',description:'O cavalo anda duas casas em uma direção e uma para o lado, formando um L. É a única peça que pode saltar por cima de outras peças.',move:'Duas casas + uma perpendicular (em L)',value:'Aproximadamente 3 pontos',goal:'Criar garfos e atacar peças',tip:'Procure casas centrais avançadas e protegidas para seus cavalos.'},
+ pawn:{glyph:'♙',name:'Peão',subtitle:'Pequeno avanço, grandes possibilidades',description:'O peão avança uma casa para frente, ou duas em seu primeiro movimento. Captura uma casa na diagonal e pode ser promovido ao chegar à última fileira.',move:'Avança para frente; captura na diagonal',value:'Aproximadamente 1 ponto',goal:'Controlar espaço e abrir caminhos',tip:'Peões não andam para trás: pense bem antes de avançá-los.'}
+};
+document.querySelectorAll('.piece-card').forEach(card=>card.addEventListener('click',()=>{
+ document.querySelectorAll('.piece-card').forEach(c=>c.classList.remove('active'));card.classList.add('active');
+ const p=pieceInfo[card.dataset.piece];document.getElementById('detailGlyph').textContent=p.glyph;document.getElementById('detailName').textContent=p.name;document.getElementById('detailSubtitle').textContent=p.subtitle;document.getElementById('detailDescription').textContent=p.description;document.getElementById('detailMove').textContent=p.move;document.getElementById('detailValue').textContent=p.value;document.getElementById('detailGoal').textContent=p.goal;document.getElementById('detailTip').textContent=p.tip;
+}));
+
+const game = window.Chess ? new Chess() : null;
+const boardEl=document.getElementById('board'), statusTitle=document.getElementById('statusTitle'),statusText=document.getElementById('statusText'),turnPill=document.getElementById('turnPill'),moveList=document.getElementById('moveList');
+let selected=null,legalMoves=[],flipped=false,lastMove=null,pendingPromotion=null;
+const glyphs={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
+function squareName(r,c){return 'abcdefgh'[c]+(8-r)}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
+function render(){
+ if(!game)return;
+ boardEl.innerHTML='';
+ const files=flipped?['h','g','f','e','d','c','b','a']:['a','b','c','d','e','f','g','h'];
+ const ranks=flipped?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1];
+ const checkSquare=game.in_check()?findKing(game.turn()):null;
+ ranks.forEach((rank,ri)=>files.forEach((file,ci)=>{
+  const sq=file+rank,row=8-rank,col=file.charCodeAt(0)-97,p=game.get(sq);
+  const btn=document.createElement('button');btn.className='square '+((row+col)%2===0?'light':'dark');btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',sq+(p?' '+p.type:''));
+  if(ri===7){const coord=document.createElement('span');coord.className='coord';coord.textContent=file;btn.appendChild(coord)}
+  if(ci===0){const coord=document.createElement('span');coord.className='coord';coord.style.left='auto';coord.style.right='4px';coord.textContent=rank;btn.appendChild(coord)}
+  if(lastMove&&(lastMove.from===sq||lastMove.to===sq))btn.classList.add('last-move');
+  if(selected===sq)btn.classList.add('selected');
+  if(legalMoves.some(m=>m.to===sq))btn.classList.add(game.get(sq)?'capture':'legal');
+  if(checkSquare===sq)btn.classList.add('in-check');
+  if(p){const span=document.createElement('span');span.textContent=glyphs[p.color+p.type];span.className=p.color==='w'?'piece-white':'piece-black';btn.appendChild(span)}
+  btn.addEventListener('click',()=>clickSquare(sq));boardEl.appendChild(btn);
+ }));
+ updateStatus();renderMoves();
+}
+function findKing(color){const b=game.board();for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(p&&p.type==='k'&&p.color===color)return 'abcdefgh'[c]+(8-r)}return null}
+function clickSquare(sq){
+ if(game.game_over())return;
+ const piece=game.get(sq);
+ if(selected&&legalMoves.some(m=>m.to===sq)){
+  const move=legalMoves.find(m=>m.to===sq);
+  if(move.flags.includes('p')){pendingPromotion={from:selected,to:sq};document.getElementById('promotionModal').classList.add('open');return}
+  makeMove(selected,sq);return;
+ }
+ if(piece&&piece.color===game.turn()){
+  selected=sq;legalMoves=game.moves({square:sq,verbose:true});render();
+  if(!legalMoves.length)toast('Essa peça não tem movimentos legais agora.');
+ }else if(selected){selected=null;legalMoves=[];render()}
+ else toast('Selecione uma peça da vez.');
+}
+function makeMove(from,to,promotion='q'){
+ try{const move=game.move({from,to,promotion});if(move){lastMove={from:move.from,to:move.to};selected=null;legalMoves=[];render();if(move.captured)toast('Captura realizada!');}}
+ catch(e){toast('Movimento inválido.');}
+}
+function updateStatus(){
+ const turn=game.turn()==='w'?'Brancas':'Pretas';turnPill.textContent='VEZ DAS '+turn.toUpperCase();
+ if(game.in_checkmate()){statusTitle.textContent='Xeque-mate!';statusText.textContent='Fim de jogo. '+(game.turn()==='w'?'As pretas':'As brancas')+' venceram.'}
+ else if(game.in_stalemate()){statusTitle.textContent='Empate por afogamento';statusText.textContent='O jogador da vez não tem movimentos legais e não está em xeque.'}
+ else if(game.in_draw()){statusTitle.textContent='Partida empatada';statusText.textContent='A partida terminou em empate.'}
+ else if(game.in_check()){statusTitle.textContent='Xeque!';statusText.textContent='O rei das '+turn.toLowerCase()+' está ameaçado. Resolva o xeque neste lance.'}
+ else{statusTitle.textContent='Partida em andamento';statusText.textContent='Vez das '+turn.toLowerCase()+'. Selecione uma peça para ver seus movimentos legais.'}
+}
+function renderMoves(){
+ const history=game.history();if(!history.length){moveList.innerHTML='<div style="padding:12px;color:#8494a8;font-size:12px">Os movimentos aparecerão aqui.</div>';return}
+ moveList.innerHTML='';for(let i=0;i<history.length;i+=2){const row=document.createElement('div');row.className='move-row';const no=document.createElement('span');no.className='move-no';no.textContent=(i/2+1)+'.';const white=document.createElement('span');white.className='move-cell';white.textContent=history[i];const black=document.createElement('span');black.className='move-cell';black.textContent=history[i+1]||'';if(i+1>=history.length)white.classList.add('latest');else black.classList.add('latest');row.append(no,white,black);moveList.appendChild(row)}moveList.scrollTop=moveList.scrollHeight;
+}
+document.getElementById('newGame').addEventListener('click',()=>{game.reset();selected=null;legalMoves=[];lastMove=null;render();toast('Nova partida iniciada!')});
+document.getElementById('undoMove').addEventListener('click',()=>{const m=game.undo();if(m){lastMove=null;selected=null;legalMoves=[];render();toast('Último movimento desfeito.')}else toast('Ainda não há movimentos para desfazer.')});
+document.getElementById('flipBoard').addEventListener('click',()=>{flipped=!flipped;render()});
+document.getElementById('clearPick').addEventListener('click',()=>{selected=null;legalMoves=[];render()});
+document.getElementById('hintBtn').addEventListener('click',()=>{if(selected&&legalMoves.length){const m=legalMoves[0];toast('Experimente '+m.from+' → '+m.to+'.')}else toast('Escolha uma peça primeiro para ver seus movimentos.')});
+document.getElementById('copyFen').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(game.fen());toast('Posição FEN copiada!')}catch(e){toast('Seu navegador não permitiu copiar automaticamente.')}});
+document.querySelectorAll('[data-promote]').forEach(b=>b.addEventListener('click',()=>{if(pendingPromotion)makeMove(pendingPromotion.from,pendingPromotion.to,b.dataset.promote);pendingPromotion=null;document.getElementById('promotionModal').classList.remove('open')}));
+document.getElementById('cancelPromotion').addEventListener('click',()=>{pendingPromotion=null;document.getElementById('promotionModal').classList.remove('open')});
+document.getElementById('promotionModal').addEventListener('click',e=>{if(e.target.id==='promotionModal'){pendingPromotion=null;e.currentTarget.classList.remove('open')}});
+if(!game){statusTitle.textContent='Biblioteca de xadrez não carregada';statusText.textContent='Verifique sua conexão e atualize a página para ativar as regras completas.'}
+else render();
+</script>
+</body>
+</html>
